@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Petal Warehouse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">YOUR LITTLE STOCKKEEPER</p>
+        <h1>Petal Warehouse</h1>
+        <p>Keep every lovely thing in its place.</p>
+      </header>
+
+      {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <section class="panel create-panel">
+        <div>
+          <p class="eyebrow">GET STARTED</p>
+          <h2>Create a warehouse</h2>
+        </div>
+        <form action="{{ url_for('warehouse.create_warehouse') }}" method="post" class="create-form">
+          <label>
+            Warehouse name
+            <input name="name" required maxlength="100" placeholder="e.g. The Pantry">
+          </label>
+          <label>
+            Capacity
+            <input name="capacity" type="number" min="0" step="any" required placeholder="0">
+          </label>
+          <button type="submit">Create warehouse <span aria-hidden="true">＋</span></button>
+        </form>
+      </section>
+
+      <section class="warehouse-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ALL YOUR SPACES</p>
+            <h2>Your warehouses</h2>
+          </div>
+          <span class="count">{{ warehouses|length }} total</span>
+        </div>
+
+        {% if warehouses %}
+          <div class="warehouse-list">
+            {% for warehouse in warehouses %}
+              <article class="panel warehouse-card">
+                <div class="warehouse-heading">
+                  <div>
+                    <p class="eyebrow">WAREHOUSE {{ loop.index }}</p>
+                    <h3>{{ warehouse.name }}</h3>
+                  </div>
+                  <span class="balance">{{ warehouse.storage.saldo }} <small>in stock</small></span>
+                </div>
+                <div class="capacity-track" role="img" aria-label="{{ warehouse.storage.saldo }} of {{ warehouse.storage.tilavuus }} capacity used">
+                  <span style="width: {{ (warehouse.storage.saldo / warehouse.storage.tilavuus * 100) if warehouse.storage.tilavuus else 0 }}%"></span>
+                </div>
+                <p class="capacity-copy">{{ warehouse.storage.paljonko_mahtuu() }} space left · {{ warehouse.storage.tilavuus }} total capacity</p>
+                <div class="stock-actions">
+                  <form action="{{ url_for('warehouse.update_stock', warehouse_id=loop.index0, action='add') }}" method="post">
+                    <label>
+                      Add stock
+                      <input name="amount" type="number" min="0" step="any" required placeholder="Amount">
+                    </label>
+                    <button type="submit">Add</button>
+                  </form>
+                  <form action="{{ url_for('warehouse.update_stock', warehouse_id=loop.index0, action='remove') }}" method="post">
+                    <label>
+                      Remove stock
+                      <input name="amount" type="number" min="0" step="any" required placeholder="Amount">
+                    </label>
+                    <button type="submit" class="secondary">Remove</button>
+                  </form>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="panel empty-state">
+            <span aria-hidden="true">✿</span>
+            <h3>Your shelves are waiting</h3>
+            <p>Create your first warehouse above to start keeping track of stock.</p>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
