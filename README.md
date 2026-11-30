@@ -7,7 +7,7 @@
 Run the warehouse interface with:
 
 ```sh
-uv run flask --app src.app run
+uv run python src/app.py
 ```
 
 Open the address printed by Flask to create warehouses and manage their stock.

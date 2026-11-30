@@ -23,7 +23,7 @@
           <p class="eyebrow">GET STARTED</p>
           <h2>Create a warehouse</h2>
         </div>
-        <form action="{{ url_for('create_warehouse') }}" method="post" class="create-form">
+        <form action="{{ url_for('warehouse.create_warehouse') }}" method="post" class="create-form">
           <label>
             Warehouse name
             <input name="name" required maxlength="100" placeholder="e.g. The Pantry">
@@ -61,14 +61,14 @@
                 </div>
                 <p class="capacity-copy">{{ warehouse.storage.paljonko_mahtuu() }} space left · {{ warehouse.storage.tilavuus }} total capacity</p>
                 <div class="stock-actions">
-                  <form action="{{ url_for('update_stock', warehouse_id=loop.index0, action='add') }}" method="post">
+                  <form action="{{ url_for('warehouse.update_stock', warehouse_id=loop.index0, action='add') }}" method="post">
                     <label>
                       Add stock
                       <input name="amount" type="number" min="0" step="any" required placeholder="Amount">
                     </label>
                     <button type="submit">Add</button>
                   </form>
-                  <form action="{{ url_for('update_stock', warehouse_id=loop.index0, action='remove') }}" method="post">
+                  <form action="{{ url_for('warehouse.update_stock', warehouse_id=loop.index0, action='remove') }}" method="post">
                     <label>
                       Remove stock
                       <input name="amount" type="number" min="0" step="any" required placeholder="Amount">
